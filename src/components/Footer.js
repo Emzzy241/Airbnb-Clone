@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import FooterTops from "./FooterTops";
 
 const mainPopularList = [
@@ -235,73 +235,51 @@ const mainBeachList = [
 
 //     }
 // }
-let handleClick;
 
 
 function Footer() {
+    // A State variable to track the active category. --> Setting popular as the default
+    const [activeCategory, setActiveCategory] = useState("popular")
+    // Another State variable to determine which list to render based on the current state. We equate it to mainPopularList as the default fallback
+    let currentListToRender = mainPopularList;
+
+    if (activeCategory === "arts") {
+        currentListToRender = mainArtsList;
+    }
+    else if (activeCategory === "beach") {
+        currentListToRender = mainBeachList;
+    }
+
+
     return (
         <React.Fragment>
             <div className="footer">
                 <p>Inspiration for future getaways</p>
-                <div className="my-footer-top">
-                    {
-                        handleClick = (value) => {
-                            // render another stuff instead
-
-                            if (value === "popular") {
-                                mainPopularList.map((top, index) =>
-                                    <FooterTops title={top.title}
-                                        details={top.details} />
-                                )
-                            }
-                            if (value === "arts") {
-                                mainArtsList.map((top, index) =>
-                                    <FooterTops title={top.title}
-                                        details={top.details} />
-                                )
-                            }
-                            if (value === "arts") {
-                                mainBeachList.map((top, index) =>
-                                    <FooterTops title={top.title}
-                                        details={top.details} />
-                                )
-                            }
-
-                            else {
-                                mainPopularList.map((top, index) =>
-                                    <FooterTops title={top.title}
-                                        details={top.details} />
-                                )
-                            }
-                        }
-
-                        // handleClick("popular");
-                    }
-                </div>
 
                 <div className="footer-headers">
-                    <h5 className="popular" onClick={handleClick("popular")}>Popular</h5>
-                    <h5 className="arts" onClick={handleClick("arts")}>Arts & Culture</h5>
-                    <h5 className="beach" onClick={handleClick("beach")}>Beach</h5>
-                    <h5 className="mountains" onClick={handleClick("mountains")}>Mountains</h5>
-                    <h5 className="outdoors" onClick={handleClick("outdoors")}>Outdoors</h5>
-                    <h5 className="things" onClick={handleClick("things")}>Things to do</h5>
-                    <h5 className="tips" onClick={handleClick("tips")}>Travel tips & inspiration</h5>
-                    <h5 className="friendly" onClick={handleClick("friendly")}>Airbnb-friendly apartments</h5>
+                    <h5 className="popular" onClick={() => setActiveCategory("popular")}>Popular</h5>
+                    <h5 className="arts" onClick={() => setActiveCategory("arts")}>Arts & Culture</h5>
+                    <h5 className="beach" onClick={() => setActiveCategory("beach")}>Beach</h5>
+                    <h5 className="mountains" onClick={() => setActiveCategory("mountains")}>Mountains</h5>
+                    <h5 className="outdoors" onClick={() => setActiveCategory("outdoors")}>Outdoors</h5>
+                    <h5 className="things" onClick={() => setActiveCategory("things")}>Things to do</h5>
+                    <h5 className="tips" onClick={() => setActiveCategory("tips")}>Travel tips & inspiration</h5>
+                    <h5 className="friendly" onClick={() => setActiveCategory("friendly")}>Airbnb-friendly apartments</h5>
                 </div>
-                {
-                    handleClick
-                }
 
-                {/* <div className="my-footer-top">
+                <div className="my-footer-top">
                     {
-                        mainPopularList.map((top, index) =>
-                            <FooterTops title={top.title}
-                                details={top.details} />
+                        currentListToRender.map((top, index) =>
+                            <FooterTops
+                                key={index}
+                                title={top.title}
+                                details={top.details}
+                            />
+
                         )
                     }
 
-                </div> */}
+                </div>
 
             </div>
         </React.Fragment>
