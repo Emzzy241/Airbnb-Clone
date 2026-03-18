@@ -28,10 +28,108 @@
   color: #61dafb;
 }
 
+.navbar {
+  display: flex;
+  height: 20px;
+  background-color: rgb(222, 222, 219);
+  height: 120px;
+  padding: 10px 20px;
+  position: fixed;
+  width: 100%;
+  margin-bottom: 10rem;
+}
+
+.navbar img {
+  height: 20px;
+  width: 20px;
+}
+
+.navbar .nav-items-center {
+  /* display: flex; */
+  margin-left: 290px;
+  margin-right: 290px;
+}
+
+.navbar .nav-item-all {
+  display: flex;
+  gap: 8rem;
+  align-items: center;
+}
+
+.navbar .nav-item-all .nav-item {
+  display: flex;
+}
+
+.navbar .nav-items-right {
+  display: flex;
+  right: 0px;
+  left: 30px;
+}
+
+.navbar .inputs input {
+  border-radius: 50px;
+  padding: 15px 25px;
+}
+
+.full-listing {
+  margin-top: 2rem;
+  padding: 9px;
+}
+
+/* Listings */
+/* .listings {
+  display: grid;
+} */
+.listings {
+  margin-top: 50px;
+  display: inline-flex;
+}
+
+.listings .listing {
+  margin-right: 0.5rem;
+  text-align: start;
+}
+
+.listings img {
+  height: 200px;
+  width: 200px;
+  background-color: red;
+  border-radius: 20px;
+}
+
+.full-listing-header {
+  text-align: start;
+  margin-left: 45px;
+}
+
+.footer {
+  background-color: aliceblue;
+  text-align: start;
+  height: 100%;
+  padding: 2rem;
+}
+
+.footer .footer-headers {
+  display: inline-flex;
+  gap: 3rem;
+}
+
+.footer .footer-headers h5:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer .my-footer-top{
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+}
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
