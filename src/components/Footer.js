@@ -190,66 +190,86 @@ const mainBeachList = [
     }
 ]
 
-// Come back by midnight to try to get it.
-// class Footer extends React.Component {
-//     constructor(props) {
-//         super(props);
-//         this.state = {
-//             listVisibleOnPage: false
-//         };
-//     }
+const mainMountainsList = [
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    },
+    {
+        title: "Mountains",
+        details: "Apartment Rentals"
+    }
+]
 
-//     handleClick = () => {
-//         this.setState(prevState => ({
-//             listVisibleOnPage: !prevState.listVisibleOnPage
-//         }));
-//     }
+const categoryDataMap = {
+    popular: mainPopularList,
+    arts: mainArtsList,
+    beach: mainBeachList,
+    mountains: mainMountainsList
+};
 
-//     render () {
-//         let currentlyVisibleState = null;
-//         if (this.state.listVisibleOnPage) {
-//             currentlyVisibleState = <FooterTops />;
-//         } else {
-//             currentlyVisibleState = <FooterTops />;
-//         }
-
-//         return (
-//             <React.Fragment>
-//                  <p>Inspiration for future getaways</p>
-
-//                 <div className="footer-headers">
-//                     <h5 className="popular">Popular</h5>
-//                     <h5 className="arts">Arts & Culture</h5>
-//                     <h5 className="beach">Beach</h5>
-//                     <h5 className="mountains">Mountains</h5>
-//                     <h5 className="outdoors">Outdoors</h5>
-//                     <h5 className="things">Things to do</h5>
-//                     <h5 className="tips">Travel tips & inspiration</h5>
-//                     <h5 className="friendly">Airbnb-friendly apartments</h5>
-//                 </div>
-
-//                 {currentlyVisibleState}
-//                 <button onClick={this.handleClick}>Click to show next</button>
-//             </React.Fragment>
-//         )
-
-//     }
-// }
-
-
+// The benefits of the Dictionary:
+// 1. way is much easier to read (it completely removes the clutter of if statements inside the component logic)
+// 2. Scalability: If prompted to add 10 more categories tomorrow, there is no need to touch the component logic at all. One should just add a new array, drop it into categoryDataMap, and add the onClick button.
+// 3. Performance: Looking up a value in a JavaScript object using a key (categoryDataMap["arts"]) is instantly fast, whereas an if/else chain has to be evaluated line by line.
+// 4. Another key benefit I found is this:     let currentListToRender = categoryDataMap[activeCategory] || mainPopularList; // It defaults to mainPopularList if a category exists not instead of crashing my app
 function Footer() {
     // A State variable to track the active category. --> Setting popular as the default
     const [activeCategory, setActiveCategory] = useState("popular")
     // Another State variable to determine which list to render based on the current state. We equate it to mainPopularList as the default fallback
-    let currentListToRender = mainPopularList;
-
-    if (activeCategory === "arts") {
-        currentListToRender = mainArtsList;
-    }
-    else if (activeCategory === "beach") {
-        currentListToRender = mainBeachList;
-    }
-
+    let currentListToRender = categoryDataMap[activeCategory] || mainPopularList;
 
     return (
         <React.Fragment>
@@ -285,5 +305,59 @@ function Footer() {
         </React.Fragment>
     )
 }
+
+// Using a Bunch of if statements to do this
+// This is slow and let's say one needs to add 10 lists tomorrow, this leads to if statements cluttering
+// function Footer() {
+//     // A State variable to track the active category. --> Setting popular as the default
+//     const [activeCategory, setActiveCategory] = useState("popular")
+//     // Another State variable to determine which list to render based on the current state. We equate it to mainPopularList as the default fallback
+//     let currentListToRender = mainPopularList;
+
+//     if (activeCategory === "arts") {
+//         currentListToRender = mainArtsList;
+//     }
+//     else if (activeCategory === "beach") {
+//         currentListToRender = mainBeachList;
+//     }
+//     else if (activeCategory === "mountains") {
+//         currentListToRender = mainMountainsList;
+//     }
+
+
+//     return (
+//         <React.Fragment>
+//             <div className="footer">
+//                 <p>Inspiration for future getaways</p>
+
+//                 <div className="footer-headers">
+//                     <h5 className="popular" onClick={() => setActiveCategory("popular")}>Popular</h5>
+//                     <h5 className="arts" onClick={() => setActiveCategory("arts")}>Arts & Culture</h5>
+//                     <h5 className="beach" onClick={() => setActiveCategory("beach")}>Beach</h5>
+//                     <h5 className="mountains" onClick={() => setActiveCategory("mountains")}>Mountains</h5>
+//                     <h5 className="outdoors" onClick={() => setActiveCategory("outdoors")}>Outdoors</h5>
+//                     <h5 className="things" onClick={() => setActiveCategory("things")}>Things to do</h5>
+//                     <h5 className="tips" onClick={() => setActiveCategory("tips")}>Travel tips & inspiration</h5>
+//                     <h5 className="friendly" onClick={() => setActiveCategory("friendly")}>Airbnb-friendly apartments</h5>
+//                 </div>
+
+//                 <div className="my-footer-top">
+//                     {
+//                         currentListToRender.map((top, index) =>
+//                             <FooterTops
+//                                 key={index}
+//                                 title={top.title}
+//                                 details={top.details}
+//                             />
+
+//                         )
+//                     }
+
+//                 </div>
+
+//             </div>
+//         </React.Fragment>
+//     )
+// }
 
 export default Footer;
