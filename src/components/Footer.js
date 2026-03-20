@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { v4 } from "uuid";
 import FooterTops from "./FooterTops";
 
 const mainPopularList = [
@@ -289,6 +290,16 @@ function Footer() {
 
                 <div className="my-footer-top">
                     {
+                        currentListToRender.map((top) =>
+                            <FooterTops
+                                key={v4()}
+                                title={top.title}
+                                details={top.details}
+                            />
+
+                        )
+                    }
+                    {/* {
                         currentListToRender.map((top, index) =>
                             <FooterTops
                                 key={index}
@@ -297,7 +308,7 @@ function Footer() {
                             />
 
                         )
-                    }
+                    } */}
 
                 </div>
 
@@ -306,7 +317,7 @@ function Footer() {
     )
 }
 
-// Using a Bunch of if statements to do this
+// Using a Bunch of if statements to do this: The conditional rendering method.
 // This is slow and let's say one needs to add 10 lists tomorrow, this leads to if statements cluttering
 // function Footer() {
 //     // A State variable to track the active category. --> Setting popular as the default

@@ -1,4 +1,6 @@
 import React from "react";
+import PropTypes from "prop-types"
+import propTypes from "prop-types";
 
 function FooterTops(props) {
     return (
@@ -11,6 +13,11 @@ function FooterTops(props) {
             </div>
         </React.Fragment>
     )
+}
+
+FooterTops.propTypes = {
+    title: PropTypes.string.isRequired,
+    details: propTypes.string.isRequired
 }
 
 export default FooterTops;
